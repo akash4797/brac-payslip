@@ -1,26 +1,398 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --background: #eef1f6;
+    --foreground: #0f172a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: minmax(340px, 430px) minmax(700px, 1fr);
+    gap: 20px;
+    align-items: start;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.form-card {
+    background: #ffffff;
+    border: 1px solid #d7deea;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: 12px;
+}
+
+.form-card h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.form-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.form-section {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-section h2 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.field-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.span-2 {
+    grid-column: span 2;
+}
+
+.field-grid input,
+.field-grid textarea,
+.particular-row input {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-size: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.field-grid textarea {
+    resize: vertical;
+    min-height: 56px;
+}
+
+.row-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.particular-row {
+    display: grid;
+    grid-template-columns: 1fr 120px auto;
+    gap: 8px;
+}
+
+.form-card button {
+    border: 1px solid #0f172a;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-card button:hover {
+    background: #e2e8f0;
+}
+
+.form-card .remove-btn {
+    align-self: flex-end;
+}
+
+.running-total {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+}
+
+.generate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.preview-panel {
+    overflow-x: auto;
+}
+
+.preview-panel h2 {
+    margin: 2px 0 10px;
+    font-size: 15px;
+}
+
+.payslip-sheet {
+    width: 794px;
+    height: 1123px;
+    margin: 0 auto;
+    padding: 10px 12px;
+    background: #ffffff;
+    color: #000000;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    gap: 8px;
+}
+
+.copy-section {
+    min-height: 0;
+    overflow: visible;
+}
+
+.copy-section-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.copy-separator {
+    border-top: 1px dotted #222222;
+    width: 100%;
+}
+
+.payslip-header {
+    display: grid;
+    grid-template-columns: 62px 1fr 120px;
+    align-items: center;
+    gap: 6px;
+}
+
+.payslip-header img {
+    width: 44px;
+    height: auto;
+}
+
+.header-title-wrap {
+    text-align: center;
+}
+
+.header-title-wrap h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.header-title-wrap p {
+    margin: 1px 0 0;
+    font-size: 11px;
+    line-height: 1.18;
+}
+
+.copy-tag {
+    justify-self: end;
+    align-self: start;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.basic-block {
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.basic-block p {
+    margin: 2px 0;
+    font-size: 10px;
+    line-height: 1.16;
+}
+
+.basic-left p strong,
+.basic-right p strong {
+    margin-right: 6px;
+}
+
+.basic-right p:last-child {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+}
+
+.grid-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.grid-table th,
+.grid-table td {
+    border-right: 1px solid #1d1d1d;
+    border-bottom: 1px solid #1d1d1d;
+    font-size: 8.2px;
+    line-height: 1.3;
+    padding: 4px 5px;
+    vertical-align: top;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    background: #ffffff;
+}
+
+.grid-table th {
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.grid-table tr > *:first-child {
+    border-left: 1px solid #1d1d1d;
+}
+
+.grid-table thead tr:first-child > * {
+    border-top: 1px solid #1d1d1d;
+}
+
+.grid-table tbody tr:first-child > * {
+    border-top: 1px solid #1d1d1d;
+}
+
+.course-table {
+    margin-top: 6px;
+}
+
+.course-table th:nth-child(1) {
+    width: 8.5%;
+}
+
+.course-table th:nth-child(2) {
+    width: 30%;
+}
+
+.course-table th:nth-child(3),
+.course-table th:nth-child(4) {
+    width: 12%;
+}
+
+.course-table th:nth-child(5) {
+    width: 13%;
+}
+
+.course-table th:nth-child(6) {
+    width: 7%;
+}
+
+.course-table th:nth-child(7) {
+    width: 13%;
+}
+
+.course-table th:nth-child(8) {
+    width: 11.5%;
+}
+
+.center-cell {
+    text-align: center;
+}
+
+.right-cell {
+    text-align: right;
+}
+
+.bottom-grid {
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-items: start;
+}
+
+.copy-footer {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+.deadline-row {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.sign-row {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sign-row p {
+    margin: 0;
+    font-size: 7.8px;
+    line-height: 1.15;
+}
+
+.bank-sign {
+    text-align: right;
+}
+
+.sign-line {
+    border-top: 1px solid #111111;
+    margin-bottom: 2px;
+}
+
+@media (max-width: 1280px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        position: static;
+    }
+}
+
+@media (max-width: 860px) {
+    .payslip-sheet {
+        width: 794px;
+        min-width: 794px;
+    }
+
+    .field-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .span-2 {
+        grid-column: span 1;
+    }
 }
